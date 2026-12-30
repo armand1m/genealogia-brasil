@@ -75,9 +75,10 @@ const datas = (() => {
     const semFonte = /sem fonte/i.test(nt), cerca = /^(?:batizad[oa] )?(?:por volta|cerca)/i.test(nt), nasc = p.nasc?.ano ? quando(nt, p.nasc.ano) : null;
     if (nasc != null) { v.nasc = nasc; v.nascTipo = semFonte ? 'fraco' : cerca ? 'cerca' : 'firme'; v.margem = cerca ? (/de \p{L}+ de \d{4}/iu.test(nt) ? 1 : 5) : 0; }
     // morte: com data, ou só um limite
-    if (p.morte?.ano) v.morte = quando(mt, p.morte.ano);
+    const mtLim = mt.replace(/^(?:foi )?(?:sepultad|enterrad)[oa]\s+/i, '');
+    if (p.morte?.ano && !/^(?:entre|antes|depois)\b/i.test(mtLim)) v.morte = quando(mt, p.morte.ano);
     else {
-      const l = datasNo(mt); if (/^entre/i.test(mt) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes/i.test(mt) && l.length) v.alto = l[0];
+      const l = datasNo(mtLim); if (/^entre\b/i.test(mtLim) && l.length > 1) { v.baixo = l[0]; v.alto = l[1]; } else if (/^antes\b/i.test(mtLim) && l.length) v.alto = l[0]; else if (/^depois\b/i.test(mtLim) && l.length) v.baixo = l[0];
       const m = /já falecid[oa] em (\d{4})|morreu antes de (\d{4})/i.exec(an); if (v.alto == null && m) v.alto = +(m[1] || m[2]);
     }
     // depois da morte, tudo é citação. Papel que só tem o ano é comparado só pelo ano
@@ -99,7 +100,7 @@ const datas = (() => {
 
     // provas de vida
     const L = it.filter(x => x.cl === 'vida' || x.cl === 'morte').map(x => x.t);
-    if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo);
+    if (v.nascTipo === 'firme') L.push(nasc); if (v.morte != null) L.push(v.morte); if (v.baixo != null) L.push(v.baixo); if (p.vivo) L.push(HOJE + .5); // só chega aqui com --com-vivos
     // a mãe estava viva quando o filho nasceu; o pai, nove meses antes
     const f = p.pos >> 1, nf = p.pos > 1 && p.nivel !== 'pista' && !p.solto ? nascFirme(PES.get(f)) : null;
     if (nf != null) {
@@ -128,8 +129,8 @@ const datas = (() => {
   const memoI = new Map();
   function vidaIrm(x) {
     const k = `${x.pos}:${x.i}`; if (memoI.has(k)) return memoI.get(k);
-    if (x.vivo) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
-    const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s }; let m;
+    if (omite(x)) { const v = { vivo: true, it: [] }; memoI.set(k, v); return v; }
+    const s = x.anos || '', p = { pos: x.pos, solto: true, nivel: x.nivel, anos: s, vivo: x.vivo }; let m;
     // o fim do texto. "morreu antes de 1950" é fecha() que lê
     if ((m = /(?:^|, )morreu (?:em |(por volta de ))(\d{4})$/i.exec(s))) p.morte = { ano: +m[2], texto: (m[1] || '') + m[2] };
     const ini = s.replace(/(?:^|, )morreu (?:em|antes de|por volta de) \d{4}$/i, '');
@@ -384,7 +385,7 @@ const datas = (() => {
       ${n.c.length ? `<section><h4>Vivos com certeza</h4>${lp(n.c, 'ct')}</section>` : ''}
       ${n.t.length ? `<section><h4>Talvez vivos</h4>${lp(n.t, 'tv')}<p class="nota">Há notícia da pessoa antes ou depois, mas nada prova que vivia neste ano. Sem outra data, a folga é de ${FOLGA} anos.</p></section>` : ''}
       ${n.s.length ? `<section><h4>Só pista</h4>${lp(n.s, 'tv')}<p class="nota">Pista não entra na conta.</p></section>` : ''}
-      ${hoje ? '' : `<p class="nota">Quem está vivo hoje não entra na conta: a página não mostra as datas deles.</p>`}`;
+      ${hoje || FAM.com_vivos ? '' : `<p class="nota">Quem está vivo hoje não entra na conta: a página não mostra as datas deles.</p>`}`;
   }
   let rafAno = 0;
   function poeAno(a, ms = 0) {

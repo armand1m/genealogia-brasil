@@ -19,7 +19,8 @@ DESCENDENTES = ('conjuge', 'filhos')  # só a pessoa da posição 1 tem
 NIVEIS = {'provado', 'certo', 'provavel', 'familia', 'pista'}
 DE = {4: 'avô, pai do pai', 5: 'avó, mãe do pai', 6: 'avô, pai da mãe', 7: 'avó, mãe da mãe'}
 ESCONDIDO = 'Pessoa viva'
-MORTE = re.compile(r'\bmorr|\bfalec|\bóbito|\bfoi enterrad|\bfoi sepultad|†', re.I)
+# Só o verbo: Morretes, Morrinhos e Morro do Chapéu são cidades, e não notícia de morte
+MORTE = re.compile(r'\bmorr(?:e|eu|em|er|era|eram|endo|ia|iam|id[oa]s?)\b|\bfalec|\bóbito|\bfoi enterrad|\bfoi sepultad|†', re.I)
 NASCEU = re.compile(r'(?:[oa] )?(?:registrad|batizad|nascid|recém|beb[êé]|criança)', re.I)  # papel de quem o registro é
 SEM_NOTICIA = re.compile(r'não (?:se sabe|sabemos|há notícia)|sem notícia|se (?:já )?morreu|não (?:morreu|faleceu)', re.I)
 _COMECO = r'\W*(?:(?:nasceu|nascid[oa]|batizad[oa]|registrad[oa])\s+)?'
@@ -125,7 +126,7 @@ def fichas(d, chave, nome, avisos):
 def tem_morte(texto):
     """O texto diz que a pessoa morreu? Vale data, "já falecida", "1901 a 1980"."""
     t = str(texto or '')
-    faixas = re.sub(r'\bcitad[oa]s?\b[^,;.]*', '', t, flags=re.I)  # "citada de 1950 a 1960" não é nascimento e morte
+    faixas = re.sub(r'\b(?:citad[oa]s?|entre)\b[^,;.]*', '', t, flags=re.I)  # "citada de 1950 a 1960" e "entre 1940-1945" não são nascimento e morte
     return not SEM_NOTICIA.search(t) and bool(MORTE.search(t) or re.search(r'\d{4}\s*(?:a|até|-|\u2013)\s*\d{4}', faixas))
 
 
@@ -173,18 +174,23 @@ def parece_viva_grupo(membros, docs, hoje):
 def parente(x, geracao, hoje, tratados, com_vivos=False):
     """Irmão, tio, sobrinho ou outro par. Se está vivo, ou pode estar, ficam só o nome, o sexo e o lugar na família."""
     x = dict(x)
-    t = f'{x.get("anos") or ""} {x.get("nota") or ""}'
+    anos_txt, nota_txt = str(x.get('anos') or ''), str(x.get('nota') or '')
+    t = f'{anos_txt} {nota_txt}'
     vivo = x.get('vivo') is True
-    if not vivo and not tem_morte(t):
-        a = nasceu_ate(hoje, None, x.get('anos'), t)
+    # Na nota, uma faixa de anos ("morou em 1975 a 1990") não é nascimento e morte; só vale notícia de óbito.
+    tem_obito = not SEM_NOTICIA.search(t) and (tem_morte(anos_txt) or bool(MORTE.search(nota_txt)))
+    if not vivo and not tem_obito:
+        a = nasceu_ate(hoje, None, anos_txt, t)
         vivo = a > hoje - IDADE if a else geracao <= 3
         if vivo:
             tratados.append(str(x['nome']))
     for k, g in (('filhos', geracao - 1), ('irmaos', geracao)):
         if x.get(k):
             x[k] = [parente(y, g, hoje, tratados, com_vivos) for y in lista(x[k]) if isinstance(y, dict) and y.get('nome')]
+    if x.get('outro_lado'):  # o outro pai ou a outra mãe de um meio-irmão, e quem vem acima: cada um com a posição na árvore do irmão
+        x['outro_lado'] = [parente(y, geracao + ger(y['pos']) - 1, hoje, tratados, com_vivos) for y in lista(x['outro_lado']) if isinstance(y, dict) and y.get('nome') and isinstance(y.get('pos'), int) and y['pos'] > 1]
     if vivo and not com_vivos:
-        x = {k: x[k] for k in ('nome', 'sexo', 'rel', 'relacao', 'lado', 'par', 'nivel', 'filhos', 'irmaos') if x.get(k)}
+        x = {k: x[k] for k in ('nome', 'sexo', 'rel', 'relacao', 'lado', 'par', 'nivel', 'filhos', 'irmaos', 'pos', 'outro_lado') if x.get(k)}
     x['vivo'] = vivo
     return x
 
@@ -401,6 +407,8 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             anota(y)
         for y in x.get('irmaos') or []:
             anota(y)
+        for y in x.get('outro_lado') or []:
+            anota(y)
 
     def dos_lados(p, campos):
         """Irmãos, pares e outros parentes da ficha, já sem o que não se mostra de quem está vivo."""
@@ -455,6 +463,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
                 pessoas.append(ficha_viva)
                 continue
             p['vivo'] = True
+            p['nivel'] = p.get('nivel') or 'certo'
         else:
             p['vivo'] = False
         if p.get('nivel') not in NIVEIS:
@@ -464,7 +473,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
             v = p.get(k)
             v = {'texto': str(v)} if isinstance(v, (str, int)) and v else v if isinstance(v, dict) else None
             if v:
-                v = {'texto': str(v.get('texto') or v.get('ano') or ''), 'ano': ano_de(v.get('ano')), 'lugar': v.get('lugar') or None}
+                v = {'texto': str(v.get('texto') or v.get('ano') or ''), 'ano': ano_de(v.get('ano')), 'lugar': v.get('lugar') or None, **({'pais': str(v['pais'])} if v.get('pais') else {})}
             p[k] = v
         for k in ('outros_nomes', 'historia', 'duvidas'):
             p[k] = [str(x) for x in lista(p.get(k)) if x]
@@ -592,6 +601,11 @@ def monta(dados, fotos, sem_vivos=False, hoje=None, com_vivos=False):
     familia = {'titulo': str(bf.get('titulo') or 'Nossa família'), 'ramos': {r: {'nome': n} for r, n in ramos.items()}, 'fora': sorted(fora),
                'nomes_curtos': {k: str(v) for k, v in curtos.items() if str(k).isdigit() and (com_vivos or int(k) not in vivos)},
                'outra_arvore': outra_arvore(bf.get('outra_arvore'), sem_vivos, avisos), 'sem_vivos': bool(sem_vivos), 'com_vivos': bool(com_vivos), 'feita': datetime.date.today().strftime('%d/%m/%Y')}
+    # o título de quando a página mostra um lado só
+    lados = bf.get('lados') if isinstance(bf.get('lados'), dict) else {}
+    lados = {k: str(lados[k]) for k in ('pai', 'mae') if lados.get(k)}
+    if lados:
+        familia['lados'] = lados
     descartados = fichas(bp, 'descartados', 'pessoas.json', avisos)
 
     # fotos
@@ -677,11 +691,11 @@ def tira_vivos(esc, pessoas, docs, historias, arqs, avisos):
     def parentes(l):
         r = []
         for x in l:
-            y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
+            y = {k: v if k in ('nome', 'outros_nomes', 'filhos', 'irmaos', 'par', 'outro_lado', 'pos') else esc.tudo(v, ('docs', 'hist')) for k, v in x.items()}
             y['nome'] = ESCONDIDO if x['vivo'] else x['nome']
             if y.get('par') in esc.vivos:
                 y['par'] = ESCONDIDO
-            for k in ('filhos', 'irmaos'):
+            for k in ('filhos', 'irmaos', 'outro_lado'):
                 if x.get(k):
                     y[k] = parentes(x[k])
             r.append(y)
