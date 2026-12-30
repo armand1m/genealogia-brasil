@@ -343,7 +343,7 @@ const leque = {
     else {
       if (anos(p) && pos > 1) lin.push([anos(p)]);
       if (pos > 1) lin.push([maiuscula(grau(pos)) + daRaiz() + (lado(pos) ? ', ' + lado(pos) : '')]);
-      if (pos > 1 && !VIVOS.has(pos)) lin.push([NIVEIS[nivel(pos)].rot, nivel(pos)]);
+      if (pos > 1 && !OCULTOS.has(pos)) lin.push([NIVEIS[nivel(pos)].rot, nivel(pos)]);
       if (pos === 1) lin.push(['Clique em um nome', '', 'dc'], ['para saber mais', '', 'dc']);
     }
     const al = fl * 1.24, pe = RR > 145 ? 22 : 11; let bom = null, y0 = 0;
@@ -528,7 +528,7 @@ const leque = {
   /* ---- Escolher no celular: um cartão embaixo, com o leque ainda à vista ---- */
   escolhe(pos) { estado.sel = pos; estado.irm = null; this.cartaoPoe(pos); acende(this, 0); this.traz(pos); avisa(rotuloFala(pos)); },
   cartaoPoe(pos) {
-    const p = PES.get(pos), viv = VIVOS.has(pos);
+    const p = PES.get(pos), viv = OCULTOS.has(pos);
     this.cartao.className = 'lq-fora t' + ramo(pos); this.cartao.setAttribute('aria-label', nome(pos));
     this.cartao.innerHTML = `<button type="button" class="x" aria-label="Fechar">Fechar</button><h2>${T(nome(pos))}</h2>
       <p>${[anos(p), pos > 1 ? maiuscula(grau(pos)) + daRaiz() + (lado(pos) ? ', ' + lado(pos) : '') : ''].filter(Boolean).map(esc).join('<br>')}</p>${pos > 1 && !viv ? `<p class="nv">${this.amostraL(nivel(pos), ramo(pos))}${NIVEIS[nivel(pos)].rot}</p>` : ''}

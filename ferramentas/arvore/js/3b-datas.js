@@ -55,8 +55,8 @@ const datas = (() => {
   /* ---------- 3. A vida de uma pessoa ----------
      de, ate: trecho provado. t0, t1: até onde pode ter vivido. abre0, abre1: a ponta não tem data nem limite. */
   const memoV = new Map();
-  function vidaDe(pos) { if (!memoV.has(pos)) memoV.set(pos, VIVOS.has(pos) ? { vivo: true, it: [] } : monta1(PES.get(pos))); return memoV.get(pos); }
-  const nascFirme = p => p && !VIVOS.has(p.pos) && p.nasc?.ano && !/^(?:por volta|cerca)|sem fonte/i.test(p.nasc.texto || '') ? quando(p.nasc.texto, p.nasc.ano) : null;
+  function vidaDe(pos) { if (!memoV.has(pos)) memoV.set(pos, OCULTOS.has(pos) ? { vivo: true, it: [] } : monta1(PES.get(pos))); return memoV.get(pos); }
+  const nascFirme = p => p && !OCULTOS.has(p.pos) && p.nasc?.ano && !/^(?:por volta|cerca)|sem fonte/i.test(p.nasc.texto || '') ? quando(p.nasc.texto, p.nasc.ano) : null;
   function monta1(p) {
     const it = [], usados = new Set(), fatos = (p.fatos || []).filter(f => f.ano);
     for (const f of fatos) {
@@ -226,7 +226,7 @@ const datas = (() => {
       g.el = cab;
       for (const c of casais(r)) {
         const aqui = c.filter(q => { datas.C.set(q, { pos: q, tipo: 'pessoa' }); if (!vidaDe(q).semData) return true; sem.push(q); return false; });
-        for (const q of aqui) { const h = VIVOS.has(q) ? (cel() ? 33 : 27) : LIN; linhas.push(fila({ pos: q, v: vidaDe(q), y, h, ly: h - 9 })); pautas.push(y + h - 9); y += h; }
+        for (const q of aqui) { const h = OCULTOS.has(q) ? (cel() ? 33 : 27) : LIN; linhas.push(fila({ pos: q, v: vidaDe(q), y, h, ly: h - 9 })); pautas.push(y + h - 9); y += h; }
         if (op.irmaos) for (const q of c) for (const x of irmaosDe(q)) {
           const v = vidaIrm(x); if (v.semData) { semI.push(x); continue; }
           linhas.push(fila({ pos: q, irm: x, v, y, h: LIR, ly: LIR - 6 })); pautas.push(y + LIR - 6); y += LIR;

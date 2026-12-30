@@ -9,7 +9,7 @@ const irmaosDe = pos => (PES.get(pos)?.irmaos || []).map((x, i) => ({ ...x, i, p
 /* Irmão só aparece com os pais à mostra: a linha sai do casal */
 const irmAberto = pos => estado.irmaos !== estado.irmX.has(pos) && !estado.fechados.has(pos);
 /* Pares: outras pessoas com quem o antepassado teve filhos. A chave é "12:p0". O irmão com `par` igual ao nome desce dessa pessoa. */
-const paresDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x, i) => ({ ...x, i: 'p' + i, pos, epar: true })).filter(x => x.nivel !== 'pista' || estado.pistas);
+const paresDe = pos => OCULTOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x, i) => ({ ...x, i: 'p' + i, pos, epar: true })).filter(x => x.nivel !== 'pista' || estado.pistas);
 /* Cônjuge e filhos da pessoa 1: ela à direita dos cônjuges, os filhos na linha de baixo */
 const descendentes = () => [['conjuge', 'c'], ['filhos', 'f']].flatMap(([campo, letra]) => (PES.get(1)?.[campo] || []).map((x, n) => ({ ...x, i: letra + n, pos: 1, desc: campo })));
 const relDesc = x => x.desc === 'filhos' ? (x.sexo === 'F' ? 'Filha' : 'Filho') : x.sexo === 'F' ? 'Esposa' : 'Marido';
