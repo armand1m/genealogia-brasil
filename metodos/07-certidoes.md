@@ -68,11 +68,19 @@ O casal casou só na igreja e foi ao cartório anos depois? Esse registro civil 
 | 1º/01/1889 | de onde era o morto, o cônjuge (vivo ou já morto), os pais e de onde eram, se havia testamento e **os filhos: quantos, nome e idade** (Decreto 9.886, art. 77) |
 | 1º/05/1929 | o mesmo, **o cartório do casamento** e se deixou bens e herdeiros menores, sinal de que pode haver inventário (Decreto 18.542, art. 91) |
 
+**Leia as observações do óbito até o fim.** Duas frases curtas dizem o que procurar depois:
+- **"Deixou três filhos"** diz quantos irmãos procurar naquela geração, mesmo sem os nomes.
+- **"Deixou bens"** é sinal de que pode haver inventário, e nele os herdeiros vêm um a um. Procure o processo na comarca onde a pessoa morava, do ano da morte em diante, e o edital no diário oficial dos dois anos seguintes. Como ler: [inventários](08-inventarios-e-escrituras.md).
+
+Exemplo inventado: o óbito de Rita Curió, de 1970, diz "deixou três filhos maiores, deixou bens". O inventário de 1971 dá o nome dos três. *Engana* porque muita família não abriu inventário, e porque a conta pode deixar de fora o filho que já tinha morrido. As frases foram vistas em óbitos do século 20, em 12/2026; o caminho até o inventário não testamos. Dica de [armand1m](https://github.com/armand1m).
+
 As regras seguintes, o [Decreto 4.857, de 1939](https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d4857.htm), e a [Lei 6.015, de 1973](https://www.planalto.gov.br/ccivil_03/leis/l6015compilada.htm), mantiveram esses itens.
 
 Exemplo inventado: Bento Jatobá morreu em 1936, em Cedro. O óbito cita o casamento "no cartório de Vila do Ipê" e cinco filhos, com idade. Dali saem a certidão de casamento e o ano em que cada filho nasceu.
 
 *Engana* porque a lei mandava, mas quem falava era o declarante: vizinho não sabe os avós, e o escrivão deixava em branco ou punha "ignorado". O pai de filho nascido fora do casamento civil podia ficar de fora. E a certidão comum corta quase tudo isso: peça o **inteiro teor**. Lemos as leis nos sites oficiais em 29/12/2026 e comparamos com papéis de uma pesquisa: num nascimento e num óbito do século 20 estavam lá os avós, os filhos e a cidade do casamento; noutro óbito, a certidão comum dizia só "deixou filhos". Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 306](https://github.com/jotage0410/genealogia-brasil/pull/306).
+
+**Enquanto a certidão não vem, veja se há um passaporte guardado em casa.** O passaporte brasileiro traz data de nascimento, cidade e **filiação**, com o nome dos pais. Serve para saber em que cartório pedir a certidão. Compare a data com a do rodapé, que vem como ano, mês e dia: 700203 é 3 de fevereiro de 1970. Exemplo inventado: o passaporte antigo de Rita Curió diz que ela nasceu em Goiânia, filha de Simão Curió e Clara Sabiá. Peça a certidão em Goiânia. *Engana* porque repete os erros da certidão de onde foi copiado, e não diz os avós. Não mande a foto a ninguém: o número e o rodapé servem para fraude. Documento de gente viva fica só na pasta da família. Usado em um caso, em 12/2026. Dica de [armand1m](https://github.com/armand1m).
 
 ## Quem pode pedir
 Regra nacional: [Provimento 149/2023 do CNJ](https://atos.cnj.jus.br/atos/detalhar/5243), artigos 113 a 119, lido em 26/12/2026, e artigos 120 e 121, em 29/12/2026.

@@ -146,7 +146,17 @@ Testado em 27/12/2026: [imptrck](https://github.com/imptrck) leu batismos e casa
 
 O índice foi testado em 28/12/2026 em uma freguesia do distrito de Setúbal: três batismos e três casamentos achados por ele e lidos na imagem. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 88](https://github.com/jotage0410/genealogia-brasil/pull/88).
 
-**Vai baixar as fotos do Digitarq?** Vá devagar e baixe só o que for usar. Depois de várias imagens seguidas, o site respondeu erro 429, que quer dizer pedidos demais. Vai pôr a foto num site da família? Veja a licença: nas do Arquivo Distrital do Porto que foram usadas, era a CC BY-SA 4.0, que pede o crédito ao arquivo. Visto em dezembro de 2026. Não sabemos quantas fotos disparam o erro, nem quanto ele dura. Dica de [Takasss](https://github.com/Takasss), na issue [401](https://github.com/jotage0410/genealogia-brasil/issues/401).
+**Vai baixar as fotos do Digitarq?** Vá devagar e baixe só o que for usar. Depois de várias imagens seguidas, o site respondeu erro 429, que quer dizer pedidos demais. Vai pôr a foto num site da família? Veja a licença: nas do Arquivo Distrital do Porto que foram usadas, era a CC BY-SA 4.0, que pede o crédito ao arquivo. Visto em dezembro de 2026. Não sabemos quantas fotos disparam o erro, nem quanto ele dura. Quatro pedidos ao mesmo tempo já bastaram, em 29/12/2026, e no lugar da foto ficou um arquivo de 178 bytes: confira o tamanho do que baixou. Dica de [Takasss](https://github.com/Takasss), na issue [401](https://github.com/jotage0410/genealogia-brasil/issues/401).
+
+**Distrito do Porto: procure a série "Índices".** No Arquivo Distrital do Porto, algumas paróquias têm, ao lado dos batismos (001), casamentos (002) e óbitos (003), uma série **027, Índices**. No livro que abrimos, o índice é datilografado, um por ano, com a criança, o pai, a mãe, o número do registo, o livro, a folha e o dia.
+1. No [Digitarq](https://digitarq.arquivos.pt), procure a freguesia, abra o fundo da paróquia e veja se há a série 027.
+2. Abra o livro e leia o título de cada tabela, "Índice dos registos de Baptismos", com o ano. Na freguesia que vimos, cada ano ocupava umas sete imagens.
+3. A ordem é a do **primeiro nome** da criança. Não sabe o nome? Desça pela coluna dos pais.
+4. Com o número e a folha, abra o batismo na série 001: é ele que traz os avós.
+
+Exemplo inventado: Rita, filha de Bento Curió, nasceu por volta de 1895. No índice de 1895, leia todas as Ritas e veja se algum pai é Bento Curió. Depois faça o mesmo em 1894 e 1896.
+
+*Engana* porque nem toda paróquia tem essa série, e a que vimos ia só de 1880 a 1911. Nome composto fica depois: "Rita Aparecida" vem depois de todas as "Rita". Não estar no índice não prova que não nasceu ali. Testado em 29/12/2026 numa freguesia de Vila Nova de Gaia: lemos 1894, 1895 e 1896, com dezenas de nomes, e a pessoa procurada não estava. Dica de [armand1m](https://github.com/armand1m).
 
 ### Portugal: buscar o batismo pelo sobrenome do pai
 Serve para achar o batismo sem folhear, quando o arquivo já fez uma ficha para cada criança. Vimos isso no Arquivo Distrital de Aveiro. Ajuda também quando o FamilySearch não mostra o livro da freguesia.
@@ -180,6 +190,8 @@ Exemplo inventado: Bento Jatobá nasceu em 1884 e não tem batismo. A lista de 1
 *Engana* porque a lista não traz todo mundo. Quem emigrou antes de 1911 pode nunca ter sido registrado.
 
 Testado em 28/12/2026 em um livro de uma freguesia de Portugal, do fim do século 19, lido na imagem: quatro anos estavam quase vazios e cinco tinham a lista. A pessoa procurada não estava nela, e não pedimos nenhum registro à conservatória. Dica de [eloynunes](https://github.com/eloynunes), no [PR 156](https://github.com/jotage0410/genealogia-brasil/pull/156).
+
+**As datas do catálogo não contam os buracos.** Um livro descrito como 1730 a 1776 pulava nove anos no meio, dentro da mesma imagem. Confira o ano folha a folha antes de dizer que a pessoa não foi batizada ali. Há também livro que está no catálogo e não tem foto nenhuma. Exemplo inventado: Bento Jatobá nasceu em 1750, e o livro vai de 1748 direto a 1757. O que falta é o ano, e não o Bento. E abra a janela: a idade dita no Brasil pode errar em cinco anos. Testado em 29/12/2026, em livros de uma freguesia do distrito de Bragança. Dica de [armand1m](https://github.com/armand1m).
 
 **O mesmo livro em dois arquivos.** Muitas freguesias têm livros num arquivo distrital (código `PT/AD...`) e outros na Torre do Tombo (código `PT/TT/PRQ/...`), com o mesmo final de código e anos diferentes. No Digitarq, busque a freguesia nos dois e junte os anos. Um livro só pode guardar mais de cem anos de casamentos, e o de batismos pode começar muito depois. Exemplo inventado: Vila do Cedro tem no arquivo distrital casamentos de 1706 a 1858 num livro de 448 imagens, e batismos só de 1873 em diante; na Torre do Tombo, o mesmo final de código traz 1753 a 1911. *Engana* porque o site de um arquivo não avisa que o outro tem mais anos. Testado em 28/12/2026 em duas freguesias do Norte: nos casamentos dos anos 1660 já vinham os pais dos noivos. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
@@ -350,7 +362,7 @@ Quase nada anda na Itália sem o nome do **comune** (município) ou da **frazion
 
 `https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Nati&anno=ANO`
 
-Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos só com `Nati`; `Matrimoni` e `Morti` devem seguir a mesma regra.
+Espaço no nome vira `%20`. No teste, com um livro só naquele ano, o site abriu direto nele. Deu moldura vermelha com erro? Abra o mesmo endereço de novo. Confira o ano na capa. Testamos com `Nati`; `Matrimoni` também funcionou, em 29/12/2026; `Morti` deve seguir a mesma regra.
 
 **A página veio cinza, ou com "Si è verificato un errore"?** O livro continua lá:
 1. Avance uma página por vez e anote o endereço de cada uma, sem esperar a imagem. Ele muda a cada página.
@@ -368,6 +380,12 @@ No mesmo dia testamos numa pesquisa de verdade, num comune pequeno do sul: nasci
 
 **Índice de dez anos.** A busca por nome falhou, mas você sabe o comune? Em **Cerca nei registri**, escolha o município e não ponha o ano. Procure *Nati, indici decennali* ou *Matrimoni, indici decennali*. Ache a letra, anote o ano e o número do ato e vá ao livro daquele ano. Exemplo inventado: na letra J, "Jatobello, Bento, 1876, n. 40"; no livro de 1876, procure o ato 40. *Engana* porque o número da imagem não é o do ato, e nem todo comune tem esse índice. Testado em 29/12/2026, com índices de 1871 a 1881 no Vêneto e um nascimento conferido; o site deu erro 403 em parte das vezes. Dica de [lucianolbasso-svg](https://github.com/lucianolbasso-svg), na issue [213](https://github.com/jotage0410/genealogia-brasil/issues/213).
 
+**O comune tem índice de dez anos? Veja antes de procurar.** Abra `https://antenati.cultura.gov.it/search-registry/?localita=COMUNE&tipologia=Indici%20decennali`. Veio "Nessun risultato trovato"? Tire o `&tipologia=Indici%20decennali` e abra de novo. Se agora aparecem livros, falta só o índice de dez anos: vá ano a ano, com `&tipologia=Matrimoni&anno=ANO`, e leia o índice de cada livro. Se continua vazio, confira a grafia do comune.
+
+Exemplo inventado: o casamento de Bento Curiolo, entre 1900 e 1909. Sem índice de dez anos, são dez livros, mas basta ler as últimas páginas de cada um.
+
+*Engana* de quatro jeitos. Dentro da letra, os nomes podem seguir o número do ato, e não o alfabeto: leia a letra inteira. O sobrenome pode estar na letra de outra grafia, como Sciabica em C, de Chiabica. A imagem abre borrada e só depois fica nítida: espere antes de dizer que não dá para ler. E no fim do livro pode haver ato celebrado fora da Itália e copiado ali: leia o ato antes de dizer que casou no comune. Testado em 29/12/2026, num comune do sul com 107 livros de casamento e nenhum índice de dez anos: num livro de 170 imagens, o índice do ano começava na 166. Dica de [armand1m](https://github.com/armand1m).
+
 ### Itália: a busca por nome do Antenati, e o comune sem livro
 Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o comune, e quando sabe o comune, mas o portal não mostra os livros dele.
 
@@ -378,6 +396,17 @@ Serve em duas horas: quando você tem um sobrenome pouco comum e não sabe o com
 4. Repita com outras grafias. A [regra de quem faz o índice](https://antenati.cultura.gov.it/wp-content/uploads/2024/07/Linee-guida-indicizzazione_20240709.pdf?lang=it) é copiar o nome como está no papel, com o erro junto. A mulher entra primeiro com o sobrenome de solteira.
 
 O [mapa de sobrenomes](#itália-em-que-província-começar-pelo-mapa-de-sobrenomes) mostra as famílias de hoje. Esta busca mostra os registros da época.
+
+**A conta já vem pronta.** No resultado, a coluna da esquerda tem o filtro **Località**, com o número de registros em cada comune. Dá para ir direto pelo endereço, trocando o sobrenome: `https://antenati.cultura.gov.it/search-nominative/?cognome=SOBRENOME`. Anote os primeiros comuni e a província de cada um. Repita com outro sobrenome raro da mesma família, como o da mãe, e veja onde as duas listas se encontram.
+
+Exemplo inventado: "Curiolo" aparece em três províncias e "Imbuiari" em duas. Só Ferrara está nas duas listas. Comece por lá.
+
+*Engana*, e muito, porque a lista mostra o que já foi indexado:
+- **Compare com outro índice.** No FamilySearch, 198 de 199 registros de um sobrenome eram de uma província só. No Antenati, que cobre o país, outra província tinha peso parecido. O FamilySearch tinha muitos livros daquela diocese, e não a família inteira.
+- **O sobrenome lido errado leva para a cidade errada.** Num caso nosso, um sobrenome mal lido no Brasil apontou para a Sicília. O casamento estava na Calábria. Resolveu buscar o noivo na grafia italiana, com letra dobrada, e o sobrenome certo da noiva.
+- **Algum registro de parente já diz a cidade? Teste essa primeiro.** Naquele caso ela estava anotada e foi deixada de lado.
+
+Testado em 29/12/2026, com dois sobrenomes no Antenati e no FamilySearch. Dica de [armand1m](https://github.com/armand1m).
 
 **2. O zero não prova nada.** O próprio portal diz que [só a minoria dos livros](https://antenati.cultura.gov.it/the-site/instructions/?lang=en) está no índice de nomes. Veja se o comune tem livro daquele ano em **Esplora gli archivi**. Tem? Folheie.
 
